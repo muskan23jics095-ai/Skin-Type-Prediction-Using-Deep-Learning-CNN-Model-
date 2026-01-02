@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skin Analysis Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      background-image: url('{{ url_for('static', filename="images/bg.jpg") }}');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #222;
+    }
+
+    .card {
+      background-color: rgba(255,255,255,0.88);
+      padding: 30px 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #333;
+      margin-top: 15px;
+    }
+
+    .result-img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ffb6c1;
+      margin: 15px 0;
+    }
+
+    h3 {
+      margin-top: 25px;
+      color: #d63384;
+    }
+
+    ul {
+      list-style-type: disc;
+      text-align: left;
+      margin: 10px 40px;
+      color: #333;
+    }
+
+    button {
+      background-color: #ff66a3;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #e0558e;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌼 Skin Analysis Result 🌼</h1>
+
+    <img src="{{ url_for('static', filename=image) }}" alt="Uploaded Image" class="result-img">
+
+    <h2>Prediction: {{ skin_type }}</h2>
+    <p><strong>Confidence:</strong> {{ confidence }}%</p>
+
+    <h3>Goals:</h3>
+    <p>{{ goals }}</p>
+
+    <h3>Recommended Routine:</h3>
+    <ul>
+      {% for step in routine %}
+        <li>{{ step }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Tips:</h3>
+    <ul>
+      {% for tip in tips %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="/"><button>🔙 Go Back</button></a>
+  </div>
+</body>
+</html>

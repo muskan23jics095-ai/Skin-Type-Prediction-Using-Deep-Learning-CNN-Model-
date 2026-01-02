@@ -1,0 +1,50 @@
+[
+    {
+        "date": "2025-10-15 15:49:02",
+        "image": "20251015_154902_download_2.jpg",
+        "hydration": "5",
+        "notes": "i have beenusing vitamin c"
+    },
+    {
+        "date": "2025-10-16 23:57:49",
+        "image": "uploads/20251016235749_download_2.jpg",
+        "notes": "using aloe vera gel",
+        "hydration": "Low",
+        "feedback": "Increase water intake for better skin hydration."
+    },
+    {
+        "date": "2025-10-17 00:13:24",
+        "image": "uploads/20251017001324_download_2.jpg",
+        "notes": "niacinamide",
+        "hydration": "Medium",
+        "feedback": "Skin condition seems stable \u2014 continue your routine!"
+    },
+    {
+        "date": "2025-10-29 09:53:18",
+        "image": "uploads/20251029095318_WhatsApp_Image_2025-10-29_at_09.33.59_666958e9.jpg",
+        "notes": "i am using vitamin c",
+        "hydration": "Medium",
+        "feedback": "Skin condition seems stable \u2014 continue your routine."
+    },
+    {
+        "date": "2025-10-29 09:53:59",
+        "image": "uploads/20251029095359_images_11.jpeg",
+        "notes": "eating good vegetables\r\n",
+        "hydration": "High",
+        "feedback": "Hydration level looks great \u2014 keep it up!"
+    },
+    {
+        "date": "2025-10-29 09:55:45",
+        "image": "uploads/20251029095545_images_11.jpeg",
+        "notes": "using mositurizer daily ",
+        "hydration": "Medium",
+        "feedback": "Skin condition seems stable \u2014 continue your routine."
+    },
+    {
+        "date": "2025-10-31 10:07:41",
+        "image": "uploads/20251031100741_download_4.jpg",
+        "notes": "i am applying aloxol",
+        "hydration": "Medium",
+        "feedback": "Skin condition seems stable \u2014 continue your routine."
+    }
+]

@@ -1,0 +1,131 @@
+/* Body styling */
+body {
+    background: linear-gradient(135deg, #f8f9fa, #e0f7fa);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Card container for both index and result pages */
+.main-container, .container, .upload-card {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* Page headings */
+h1 {
+    color: #0b7285;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+/* Paragraphs */
+p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Banner/Logo images */
+.banner-img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* Upload box */
+.upload-box {
+    position: relative;
+    margin-bottom: 25px;
+    border: 2px dashed #aaa;
+    border-radius: 15px;
+    padding: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #00bcd4;
+    background-color: #f0faff;
+}
+
+/* Hide file input */
+#fileInput {
+    display: none;
+}
+
+/* Label as upload button */
+.upload-label {
+    font-weight: 500;
+    color: #00bcd4;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Uploaded image preview */
+img, .result-img {
+    border-radius: 15px;
+    margin: 15px 0;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid #00bcd4;
+}
+
+/* Buttons */
+button, .analyze-btn, a.analyze-btn {
+    background: linear-gradient(135deg, #00b4d8, #0077b6);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+button:hover, .analyze-btn:hover, a.analyze-btn:hover {
+    background: linear-gradient(135deg, #0077b6, #023e8a);
+}
+
+/* Prediction & advice styling */
+.prediction, .confidence, .advice {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #333;
+}
+
+.advice {
+    background-color: #f0f8ff;
+    border-left: 4px solid #00bcd4;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+    .container, .upload-card {
+        width: 90%;
+        padding: 25px 20px;
+    }
+
+    img, .result-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .banner-img {
+        max-width: 180px;
+    }
+}

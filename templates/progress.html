@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Skin Progress Tracker</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; padding: 20px; text-align: center; background-color: #f8f8f8; }
+    .card { background-color: #fff; border-radius: 20px; padding: 30px; max-width: 700px; margin: auto; box-shadow: 0 5px 20px rgba(0,0,0,0.2);}
+    h1 { color: #d63384; }
+    form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+    input[type="file"], textarea, select { padding: 10px; font-size: 16px; border-radius: 10px; border: 1px solid #ccc;}
+    button { background-color: #ff66a3; color: white; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; }
+    button:hover { background-color: #e0558e; }
+    .progress-entry { margin-top: 20px; padding: 10px; border-top: 2px solid #f2a8c2; text-align: left;}
+    .progress-entry img { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; border: 2px solid #d63384; }
+    .feedback { background-color: #ffe6f0; padding: 8px; border-radius: 8px; margin-top: 5px; font-size: 14px;}
+    a.back-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: #d63384; color: white; text-decoration: none; border-radius: 10px;}
+    a.back-btn:hover { background-color: #b82a6b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📸 Daily Skin Progress Tracker</h1>
+
+    <!-- Upload form -->
+    <form action="{{ url_for('progress') }}" method="POST" enctype="multipart/form-data">
+      <label>Upload Today's Image:</label>
+      <input type="file" name="image" required>
+
+      <label>Hydration Level:</label>
+      <select name="hydration" required>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <label>Your Notes:</label>
+      <textarea name="notes" rows="3" placeholder="e.g. Using aloe vera gel, slight dryness on cheeks..." required></textarea>
+
+      <button type="submit">Upload Progress</button>
+    </form>
+
+    {% if progress_data %}
+    <h2 style="margin-top: 30px;">🌿 Your Past Entries</h2>
+    {% for entry in progress_data|reverse %}
+      <div class="progress-entry">
+        <p><strong>Date:</strong> {{ entry.date }}</p>
+        <img src="{{ url_for('static', filename=entry.image) }}" alt="Progress Image">
+        <p><strong>Notes:</strong> {{ entry.notes }}</p>
+        <p><strong>Hydration:</strong> {{ entry.hydration }}</p>
+        <div class="feedback"><strong>AI Feedback:</strong> {{ entry.feedback }}</div>
+      </div>
+    {% endfor %}
+    {% else %}
+      <p style="margin-top:20px;">No progress entries yet. Upload your first one!</p>
+    {% endif %}
+
+    <div style="text-align:center;">
+      <a href="{{ url_for('home') }}" class="back-btn">🏠 Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>
